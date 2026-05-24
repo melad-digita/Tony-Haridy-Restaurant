@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tony & Haridy Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="text-white">
+
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 bg-black/40 backdrop-blur-lg border-b border-white/10 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <img src="{{ url_for('static', filename='images/restaurant-image.png') }}" class="w-14 h-14 object-contain logo-hover" alt="Tony & Haridy Logo">
+                <div>
+                    <span class="text-2xl font-extrabold text-orange-400 block">Tony & Haridy</span>
+                    <span class="text-xs text-gray-300">Restaurant</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10 font-medium text-sm">
+                <a href="#home" class="hover:text-orange-400 transition hover:underline underline-offset-4 decoration-orange-400">Home</a>
+                <a href="{{ url_for('product.get_menu') }}" class="hover:text-orange-400 transition hover:underline underline-offset-4 decoration-orange-400">Menu</a>
+                <a href="#about" class="hover:text-orange-400 transition hover:underline underline-offset-4 decoration-orange-400">About</a>
+                <a href="#offers" class="hover:text-orange-400 transition hover:underline underline-offset-4 decoration-orange-400">Offers</a>
+                <a href="#contact" class="hover:text-orange-400 transition hover:underline underline-offset-4 decoration-orange-400">Contact</a>
+                <a href="{{ url_for('order.list_orders') }}" class="hover:text-orange-400 transition hover:underline underline-offset-4 decoration-orange-400">Dashboard</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                {% if session.get('customer_name') %}
+                <span class="text-sm font-semibold text-orange-400 hidden lg:inline">Welcome, {{ session.get('customer_name') }}</span>
+                <a href="{{ url_for('customer.logout') }}" class="hidden md:inline-flex bg-red-600 hover:bg-red-700 transition px-5 py-2 rounded-full font-semibold text-xs text-white">Logout</a>
+                {% else %}
+                <a href="{{ url_for('customer.register') }}"
+                    class="hidden md:inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 transition duration-300 px-6 py-2.5 rounded-full font-semibold text-white shadow-xl shadow-orange-500/20 transform hover:-translate-y-0.5">
+                    Register
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                        <path fill-rule="evenodd" d="M10.293 15.707a1 1 0 010-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+                {% endif %}
+                <a href="/cart" class="relative text-white hover:text-orange-400 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                    <span class="cart-badge absolute -top-1.5 -right-1.5 bg-orange-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden text-white hover:text-orange-400 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+            <a href="#home" class="hover:text-orange-400 transition py-2 border-b border-white/5">Home</a>
+            <a href="{{ url_for('product.get_menu') }}" class="hover:text-orange-400 transition py-2 border-b border-white/5">Menu</a>
+            <a href="#about" class="hover:text-orange-400 transition py-2 border-b border-white/5">About</a>
+            <a href="#offers" class="hover:text-orange-400 transition py-2 border-b border-white/5">Offers</a>
+            <a href="#contact" class="hover:text-orange-400 transition py-2 border-b border-white/5">Contact</a>
+            <a href="{{ url_for('order.list_orders') }}" class="hover:text-orange-400 transition py-2 border-b border-white/5">Dashboard</a>
+            {% if session.get('customer_name') %}
+            <a href="{{ url_for('customer.logout') }}" class="bg-red-600 hover:bg-red-700 transition px-5 py-2.5 rounded-full font-semibold text-center mt-2">Logout</a>
+            {% else %}
+            <a href="{{ url_for('customer.register') }}" class="bg-orange-500 hover:bg-orange-600 transition px-5 py-2.5 rounded-full font-semibold text-center mt-2">Register</a>
+            <a href="{{ url_for('customer.login') }}" class="border border-white/20 hover:border-orange-500 transition px-5 py-2.5 rounded-full font-semibold text-center">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-28">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="fade-in fade-delay-1">
+                <p class="text-orange-400 font-semibold tracking-widest uppercase text-sm mb-4">Premium Egyptian Restaurant</p>
+                <h1 class="text-6xl md:text-7xl font-extrabold leading-tight mt-2">
+                    Taste The <span class="gradient-text block">Egyptian Vibe</span>
+                </h1>
+                <p class="text-gray-300 mt-6 text-lg leading-8 max-w-xl">
+                    Enjoy the perfect mix between modern street food and authentic Egyptian flavor with Tony & Haridy.
+                </p>
+                <div class="flex flex-wrap gap-5 mt-10">
+                    <a href="{{ url_for('product.get_menu') }}" class="bg-orange-500 hover:bg-orange-600 transition px-8 py-4 rounded-full font-bold text-lg glow inline-block hover:-translate-y-1 transform duration-300">
+                        View Menu 
+                    </a>
+                    <a href="#about" class="border border-white/20 hover:border-orange-500 hover:bg-orange-500/10 transition px-8 py-4 rounded-full font-bold text-lg inline-block">
+                        Our Story
+                    </a>
+                </div>
+                <div class="flex items-center gap-10 mt-14">
+                    <div class="reveal">
+                        <h3 class="text-4xl font-bold text-orange-400">20K+</h3>
+                        <p class="text-gray-400">Happy Customers</p>
+                    </div>
+                    <div class="reveal" style="transition-delay:.1s">
+                        <h3 class="text-4xl font-bold text-orange-400">50+</h3>
+                        <p class="text-gray-400">Special Meals</p>
+                    </div>
+                    <div class="reveal" style="transition-delay:.2s">
+                        <h3 class="text-4xl font-bold text-orange-400">4.9★</h3>
+                        <p class="text-gray-400">Top Rated</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative flex justify-center fade-in fade-delay-2">
+                <div class="absolute w-[450px] h-[450px] bg-orange-500 rounded-full blur-3xl opacity-20"></div>
+                <img src="{{ url_for('static', filename='images/restaurant-image.png') }}" alt="Tony & Haridy" class="relative z-10 w-full max-w-xl drop-shadow-2xl float-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-28 bg-[#1b110d]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-orange-400 font-semibold tracking-widest uppercase">Popular Dishes</span>
+                <h2 class="text-5xl font-extrabold mt-4">Best Seller Meals </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                {% for meal in featured_meals %}
+                <div class="menu-card bg-[#241611] rounded-[35px] overflow-hidden border border-white/5 hover:border-orange-500/30 reveal">
+                    <div class="overflow-hidden">
+                        <img src="{{ meal.image_url if (meal.image_url and meal.image_url.startswith('http')) else (url_for('static', filename=meal.image_url) if meal.image_url else '') }}" 
+                            class="w-full h-72 object-cover hover:scale-110 transition duration-500" alt="{{ meal.name }}">
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-2xl font-bold">
+                                <a href="{{ url_for('product.meal_detail', id=meal.id) }}" class="hover:text-orange-400 transition">{{ meal.name }}</a>
+                            </h3>
+                            <span class="text-orange-400 text-xl font-bold">${{ "%.2f"|format(meal.price) }}</span>
+                        </div>
+                        <p class="text-gray-400 mt-4 leading-7 line-clamp-2">{{ meal.description }}</p>
+                        <button class="mt-6 w-full bg-orange-500 hover:bg-orange-600 transition py-4 rounded-2xl font-bold text-lg hover:-translate-y-1 transform duration-300"
+                                data-add-cart data-id="{{ meal.id }}" data-name="{{ meal.name }}" data-price="{{ meal.price }}" 
+                                data-img="{{ meal.image_url if (meal.image_url and meal.image_url.startswith('http')) else (url_for('static', filename=meal.image_url) if meal.image_url else '') }}">
+                            Add To Cart
+                        </button>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-gray-400 text-center col-span-full">No popular dishes added yet.</p>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-14 reveal">
+                <a href="{{ url_for('product.get_menu') }}" class="inline-block border border-orange-500/50 hover:bg-orange-500 hover:border-orange-500 transition duration-300 px-10 py-4 rounded-full font-bold text-lg">
+                    View Full Menu →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <img src="{{ url_for('static', filename='images/about.png') }}" class="rounded-[40px] shadow-2xl border border-orange-500/20 about-img-hover w-full" alt="About Us">
+            </div>
+            <div class="reveal" style="transition-delay:.15s">
+                <span class="text-orange-400 uppercase tracking-[5px] font-semibold">About Us</span>
+                <h2 class="text-5xl font-extrabold mt-6 leading-tight">Modern Street Food With Egyptian Soul 🇪🇬</h2>
+                <p class="text-gray-400 mt-8 text-lg leading-9">
+                    Tony brings the modern street-food energy while Haridy delivers the authentic Egyptian flavor.
+                    Together, they create unforgettable meals full of taste, quality, and fun.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mt-10">
+                    <div class="bg-[#241611] border border-white/5 p-6 rounded-3xl hover:border-orange-500/30 transition">
+                        <h3 class="text-3xl font-bold text-orange-400">100%</h3>
+                        <p class="text-gray-400 mt-2">Fresh Ingredients</p>
+                    </div>
+                    <div class="bg-[#241611] border border-white/5 p-6 rounded-3xl hover:border-orange-500/30 transition">
+                        <h3 class="text-3xl font-bold text-orange-400">Fast</h3>
+                        <p class="text-gray-400 mt-2">Delivery Service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="py-28 px-6 bg-[#1b110d]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-14">
+                <div class="reveal">
+                    <span class="text-orange-400 font-semibold tracking-widest uppercase text-sm">Special Deals</span>
+                    <h2 class="text-5xl font-extrabold mt-3">Best Offers For You </h2>
+                    <p class="text-gray-400 mt-3 text-lg">Limited time deals — grab them before they're gone!</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-end">
+                <div class="reveal relative bg-gradient-to-br from-[#3d0c0c] to-[#1a0505] rounded-[30px] border border-orange-500/20 overflow-hidden p-7 flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.35)] hover:border-orange-500/50 hover:-translate-y-2 transition-all duration-300 group min-h-[320px]">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-orange-500 rounded-full blur-[60px] opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <span class="bg-orange-500/20 text-orange-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Limited Offer</span>
+                        <h3 class="text-5xl font-extrabold text-orange-400 mt-5 leading-none">20% OFF</h3>
+                        <p class="text-white text-xl font-bold mt-2">On All Orders</p>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">Use the code below at checkout and save on your entire order today.</p>
+                        <div class="mt-4 bg-black/30 border border-orange-500/30 rounded-xl px-4 py-2 inline-block">
+                            <span class="text-orange-400 font-bold tracking-widest text-sm">Use Code: TONY20</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between mt-6">
+                        <a href="{{ url_for('product.get_menu') }}" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 transition duration-300 px-5 py-3 rounded-full font-bold text-sm shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 transform">
+                            Order Now →
+                        </a>
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=400&auto=format&fit=crop" alt="Burger" class="w-28 h-28 object-cover rounded-2xl opacity-80 group-hover:opacity-100 transition-opacity shadow-xl">
+                    </div>
+                </div>
+
+                <div class="reveal relative bg-gradient-to-br from-[#3d0c0c] to-[#1a0505] rounded-[30px] border border-orange-500/20 overflow-hidden p-7 flex flex-col justify-between shadow-[0_15px_40px_rgba(0,0,0,0.35)] hover:border-orange-500/50 hover:-translate-y-2 transition-all duration-300 group min-h-[320px]" style="transition-delay:.1s">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-orange-400 rounded-full blur-[60px] opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <span class="bg-orange-500/20 text-orange-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Every Monday</span>
+                        <h3 class="text-5xl font-extrabold text-orange-400 mt-5 leading-none">Buy 1<br>Get 1</h3>
+                        <p class="text-white text-xl font-bold mt-2">On Pizza</p>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">Every Monday is pizza day! Order any pizza and get a second one on us.</p>
+                    </div>
+                    <div class="relative z-10 flex items-end justify-between mt-6">
+                        <a href="{{ url_for('product.get_menu') }}" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 transition duration-300 px-5 py-3 rounded-full font-bold text-sm shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 transform">
+                            Order Now →
+                        </a>
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=400&auto=format&fit=crop" alt="Pizza" class="w-28 h-28 object-cover rounded-2xl opacity-80 group-hover:opacity-100 transition-opacity shadow-xl">
+                    </div>
+                </div>
+
+                <div class="reveal relative w-full flex items-end justify-center" style="transition-delay:.2s; height: 100%; min-height: 320px;">
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[350px] h-[350px] bg-orange-500/20 blur-[100px] rounded-full pointer-events-none"></div>
+                    <img src="{{ url_for('static', filename='images/offers2.png') }}" alt="Haridy Character" class="absolute bottom-0 z-10 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] float-img max-w-none" style="height: 650px; width: auto; pointer-events: auto;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-28 px-6 bg-[#120b08] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-orange-500 rounded-full blur-[160px] opacity-[0.05] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative flex items-end justify-center reveal">
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-orange-500 rounded-full blur-[120px] opacity-20 pointer-events-none"></div>
+                <img src="{{ url_for('static', filename='images/contact.png') }}" alt="Contact Character" class="relative z-10 object-contain object-bottom drop-shadow-[0_40px_80px_rgba(0,0,0,0.6)] float-img max-w-none" style="height: 85vh; max-height: 800px; width: auto; transform: scale(1.1) translateX(-20px);">
+            </div>
+
+            <div class="reveal" style="transition-delay:.15s">
+                <span class="text-orange-400 font-semibold tracking-widest uppercase text-sm">Get In Touch</span>
+                <h2 class="text-5xl font-extrabold mt-3 leading-tight">
+                    We'd Love To <span class="gradient-text">Hear From You</span>
+                </h2>
+                <p class="text-gray-400 mt-4 text-lg leading-8">
+                    Have a question, feedback, or just want to say hi? Send us a message and we'll get back to you! 
+                </p>
+
+                <form class="mt-10 space-y-5" onsubmit="handleContact(event)">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm font-medium">Your Name</label>
+                            <input id="contact-name" type="text" placeholder="Tony Haridy" class="w-full bg-[#1b110d] border border-white/10 rounded-2xl px-5 py-4 text-white outline-none focus:border-orange-500 transition duration-300 hover:border-white/20" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-gray-400 text-sm font-medium">Email Address</label>
+                            <input id="contact-email" type="email" placeholder="tony@example.com" class="w-full bg-[#1b110d] border border-white/10 rounded-2xl px-5 py-4 text-white outline-none focus:border-orange-500 transition duration-300 hover:border-white/20" required>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-gray-400 text-sm font-medium">Your Message</label>
+                        <textarea id="contact-msg" rows="5" placeholder="Write your message here..." class="w-full bg-[#1b110d] border border-white/10 rounded-2xl px-5 py-4 text-white outline-none focus:border-orange-500 transition duration-300 hover:border-white/20 resize-none" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 transition duration-300 py-4 rounded-full font-bold text-white text-lg shadow-[0_10px_30px_rgba(255,136,0,0.35)] hover:shadow-[0_10px_40px_rgba(255,136,0,0.55)] hover:-translate-y-1 transform">
+                        Send Message 
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+            <div>
+                <h2 class="text-3xl font-extrabold text-orange-400">Tony & Haridy</h2>
+                <p class="text-gray-400 mt-5 leading-8 max-w-sm">Bringing authentic Egyptian flavors with a modern touch.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-5">Quick Links</h3>
+                <div class="flex flex-col gap-3 text-gray-400">
+                    <a href="/" class="hover:text-orange-400 transition">Home</a>
+                    <a href="{{ url_for('product.get_menu') }}" class="hover:text-orange-400 transition">Menu</a>
+                    <a href="#about" class="hover:text-orange-400 transition">About</a>
+                    <a href="#contact" class="hover:text-orange-400 transition">Contact</a>
+                    <a href="{{ url_for('order.list_orders') }}" class="text-orange-500 hover:text-orange-400 transition text-sm font-semibold mt-2">Admin Dashboard</a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-5">Contact</h3>
+                <div class="text-gray-400 space-y-3">
+                    <p>📍 Egypt</p>
+                    <p>📞 01210759393 </p>
+                    <p>✉️ melad@tonyharidy.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm mt-10 border-t border-white/5 pt-8">
+            © 2026 Tony & Haridy Restaurant. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

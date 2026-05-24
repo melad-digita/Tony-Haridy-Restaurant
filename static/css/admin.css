@@ -1,0 +1,14 @@
+.glass-panel {
+    background: rgba(27, 17, 13, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glowing-input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.2);
+}
+
+.preview-box {
+    aspect-ratio: 16 / 9;
+}
